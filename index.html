@@ -71,26 +71,26 @@
         <span>📈</span> 收藏數據儀表板
       </h2>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        <div class="bg-gray-750 p-4 rounded-lg border border-gray-700 text-center">
+        <div class="bg-gray-900/60 p-4 rounded-lg border border-gray-700 text-center">
           <div class="text-gray-400 text-sm mb-1">總收藏數</div>
           <div class="text-2xl font-bold text-white">{{ stats.total }} 部</div>
         </div>
-        <div class="bg-gray-750 p-4 rounded-lg border border-gray-700 text-center">
+        <div class="bg-gray-900/60 p-4 rounded-lg border border-gray-700 text-center">
           <div class="text-gray-400 text-sm mb-1">已看 / 待看</div>
           <div class="text-2xl font-bold text-pink-400">{{ stats.watched }} / {{ stats.pending }}</div>
         </div>
-        <div class="bg-gray-750 p-4 rounded-lg border border-gray-700 text-center">
+        <div class="bg-gray-900/60 p-4 rounded-lg border border-gray-700 text-center">
           <div class="text-gray-400 text-sm mb-1">喜愛收藏</div>
           <div class="text-2xl font-bold text-red-400">{{ stats.favorite }} 部</div>
         </div>
-        <div class="bg-gray-750 p-4 rounded-lg border border-gray-700 text-center">
+        <div class="bg-gray-900/60 p-4 rounded-lg border border-gray-700 text-center">
           <div class="text-gray-400 text-sm mb-1">5星神作比例</div>
           <div class="text-2xl font-bold text-amber-400">{{ stats.masterpieceRate }}%</div>
         </div>
       </div>
 
       <!-- 熱門演員排行榜 -->
-      <div class="bg-gray-750 p-4 rounded-lg border border-gray-700">
+      <div class="bg-gray-900/60 p-4 rounded-lg border border-gray-700">
         <h3 class="text-sm font-bold text-gray-300 mb-3">🔥 收藏最多的前 5 名演員</h3>
         <div v-if="stats.topActresses.length === 0" class="text-sm text-gray-500">尚無演員資料</div>
         <div v-else class="flex flex-wrap gap-2">
@@ -221,7 +221,7 @@
     <div v-else class="bg-gray-800 rounded-lg shadow-lg border border-gray-700 overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
-          <tr class="bg-gray-750 border-b border-gray-700 text-gray-400 text-sm">
+          <tr class="bg-gray-900/60 border-b border-gray-700 text-gray-400 text-sm">
             <th class="p-3">封面</th>
             <th class="p-3">番號 / 標題</th>
             <th class="p-3">演員</th>
@@ -233,7 +233,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="video in filteredVideos" :key="video.id" class="border-b border-gray-700/50 hover:bg-gray-750 transition">
+          <tr v-for="video in filteredVideos" :key="video.id" class="border-b border-gray-700/50 hover:bg-gray-700/40 transition">
             <td class="p-3 w-16">
               <div class="w-12 h-16 bg-gray-700 rounded overflow-hidden flex items-center justify-center">
                 <img v-if="video.coverUrl" :src="video.coverUrl" 
@@ -266,20 +266,24 @@
       </table>
     </div>
 
-    <!-- 🎲 隨機選片彈出視窗 (Modal) -->
+    <!-- 🎲 隨機選片彈出視窗 (Modal) - 圖片顯示 100% 原尺寸 -->
     <div v-if="randomModalVisible" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-      <div class="bg-gray-800 border border-pink-500 rounded-lg max-w-md w-full p-6 relative shadow-2xl animate-scale">
-        <h3 class="text-2xl font-bold text-pink-500 mb-4 text-center">🎲 今天決定看這部！</h3>
+      <div class="bg-gray-800 border border-pink-500 rounded-lg max-w-2xl w-full p-6 relative shadow-2xl animate-scale flex flex-col items-center max-h-[90vh] overflow-y-auto">
+        <h3 class="text-2xl font-bold text-pink-500 mb-4 text-center shrink-0">🎲 今天決定看這部！</h3>
         
-        <div v-if="selectedRandomVideo" class="flex flex-col items-center">
-          <div class="w-48 h-64 bg-gray-700 rounded overflow-hidden mb-4 shadow border border-gray-600">
-            <img :src="selectedRandomVideo.coverUrl || ''" class="w-full h-full object-cover">
+        <div v-if="selectedRandomVideo" class="flex flex-col items-center w-full">
+          <div class="bg-black/60 rounded-lg p-2 mb-4 shadow-xl border border-gray-600 max-h-[55vh] max-w-full overflow-auto flex items-center justify-center">
+            <img v-if="selectedRandomVideo.coverUrl" :src="selectedRandomVideo.coverUrl" class="block object-none">
+            <span v-else class="text-gray-500 text-sm p-10">無封面圖</span>
           </div>
-          <h4 class="text-lg font-bold text-white text-center mb-1">{{ selectedRandomVideo.code }}</h4>
-          <p class="text-pink-400 font-semibold mb-2">{{ selectedRandomVideo.actress || '未知演員' }}</p>
+
+          <h4 class="text-xl font-bold text-white text-center mb-1">{{ selectedRandomVideo.code }}</h4>
+          <p class="text-pink-400 font-semibold mb-1">{{ selectedRandomVideo.actress || '未知演員' }}</p>
           <p class="text-sm mb-1 text-gray-300">{{ selectedRandomVideo.rating !== '無' ? selectedRandomVideo.rating : '' }}</p>
-          <p class="text-xs text-gray-400">發行日期：{{ selectedRandomVideo.releaseDate || '未填' }}</p>
-          <p class="text-xs text-gray-400 mb-4">加入日期：{{ selectedRandomVideo.createdAt || '未知' }}</p>
+          <div class="text-xs text-gray-400 mb-4 flex gap-4">
+            <span>發行日期：{{ selectedRandomVideo.releaseDate || '未填' }}</span>
+            <span>加入日期：{{ selectedRandomVideo.createdAt || '未知' }}</span>
+          </div>
           
           <div class="flex gap-3 w-full mt-2">
             <a v-if="selectedRandomVideo.videoUrl" :href="selectedRandomVideo.videoUrl" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded text-center flex-1 transition">
@@ -299,6 +303,7 @@
   </div>
 
   <script>
+    console.log("AVManager v1.0.0 - 2026-12-19");
     const db = new Dexie("AVManagerDB");
     db.version(1).stores({
       videos: '++id, code, actress, status, rating, createdAt, releaseDate'
@@ -329,6 +334,34 @@
           code: '', actress: '', status: '待看', rating: '無', releaseDate: '', coverUrl: '', videoUrl: ''
         });
 
+        const extractCode = (str = '') => {
+          const normalized = String(str || '')
+            .toUpperCase()
+            .replace(/[－–—]/g, '-');
+          const m = normalized.match(/[A-Z0-9]+(?:-[A-Z0-9]+)+/);
+          return m ? m[0] : '';
+        };
+
+        const checkDuplicateAndAlert = (rawCode, jsonList = []) => {
+          const targetCode = extractCode(rawCode);
+          if (!targetCode) return false;
+
+          const dbMatches = videos.value.filter(v => extractCode(v.code) === targetCode);
+          const jsonMatches = Array.isArray(jsonList)
+            ? jsonList.filter(item => extractCode(item?.code) === targetCode)
+            : [];
+
+          if (dbMatches.length > 0 || jsonMatches.length > 0) {
+            const lines = [
+              ...dbMatches.map(v => `・[庫內 id:${v.id}] ${v.status || '-'} / ${v.rating || '無'}`),
+              ...jsonMatches.map(v => `・[JSON id:${v.id ?? '-'}] ${v.status || '-'}`)
+            ];
+            alert(`⚠️ 番號重複：${targetCode}\n\n${lines.join('\n')}`);
+            return true;
+          }
+          return false;
+        };
+
         const loadVideos = async () => {
           videos.value = await db.videos.toArray();
         };
@@ -337,10 +370,9 @@
           if (!actressName) return;
           searchQuery.value = actressName;
           showDashboard.value = false;
-          window.scrollTo({ top: 'smooth', top: 0 });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        // 統計計算
         const stats = computed(() => {
           const total = videos.value.length;
           const watched = videos.value.filter(v => v.status === '已看').length;
@@ -398,7 +430,6 @@
             if (sortBy.value === 'latest') {
               return b.id - a.id;
             } else if (sortBy.value === 'releaseDate') {
-              // 比較發行日期，沒有日期的排在後面
               if (!a.releaseDate) return 1;
               if (!b.releaseDate) return -1;
               return b.releaseDate.localeCompare(a.releaseDate);
@@ -432,6 +463,10 @@
             alert('請輸入番號或標題！');
             return;
           }
+          const isDup = checkDuplicateAndAlert(form.value.code);
+          if (isDup && !confirm('偵測到可能重複的番號，確定還是要新增嗎？')) {
+            return;
+          }
           const newVideo = {
             ...form.value,
             createdAt: getTodayDate()
@@ -462,7 +497,7 @@
         };
 
         const deleteVideo = async (id) => {
-          if(confirm('確定要刪除這筆紀錄嗎？')) {
+          if (confirm('確定要刪除這筆紀錄嗎？')) {
             await db.videos.delete(id);
             if (editingId.value === id) resetForm();
             await loadVideos();
@@ -511,8 +546,8 @@
           reader.readAsText(file);
         };
 
-        onMounted(() => {
-          loadVideos();
+        onMounted(async () => {
+          await loadVideos();
           
           const urlParams = new URLSearchParams(window.location.search);
           if (urlParams.has('code')) {
@@ -520,6 +555,17 @@
             form.value.coverUrl = urlParams.get('cover') || '';
             form.value.actress = urlParams.get('actress') || '';
             form.value.videoUrl = urlParams.get('url') || '';
+
+            let jsonList = [];
+            try {
+              const res = await fetch('./AVManager_Backup_2026-12-19.json', { cache: 'no-store' });
+              if (res.ok) {
+                const parsed = await res.json();
+                if (Array.isArray(parsed)) jsonList = parsed;
+              }
+            } catch (_) {}
+
+            checkDuplicateAndAlert(form.value.code, jsonList);
             
             window.history.replaceState(null, '', window.location.pathname);
             window.scrollTo({ top: 0, behavior: 'smooth' });

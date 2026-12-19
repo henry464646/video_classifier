@@ -1,11 +1,1 @@
-javascript:(function(){
-  let t = document.title;
-  let img = document.querySelector('meta[property="og:image"]');
-  let cover = img ? img.content : '';
-  let code = t.split(/[-|_]?\s*Jable\.TV/i)[0].trim();
-  let act = window.getSelection().toString().trim();
-  let myUrl = 'https://henry464646.github.io/video_classifier/'; /* 換成你的網址 */
-  let finalUrl = myUrl + '?code=' + encodeURIComponent(code) + '&cover=' + encodeURIComponent(cover) + '&actress=' + encodeURIComponent(act) + '&url=' + encodeURIComponent(window.location.href);
-  let a = document.createElement('a'); a.href = finalUrl; a.target = '_blank';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-})();
+javascript:(function(){try{const t=document.title||'';const og=document.querySelector('meta[property="og:image"]');let cover=og?og.content:'';if(!cover){const v=document.querySelector('video');if(v&&v.getAttribute('poster')){cover=v.getAttribute('poster');}}const rawTitle=t.split(/[-|_]?\s*Jable\.TV/i)[0].trim();const sel=(window.getSelection&&window.getSelection().toString().trim())||'';const norm=(rawTitle+' '+sel).toUpperCase().replace(/[－–—]/g,'-');const cm=norm.match(/[A-Z0-9]+(?:-[A-Z0-9]+)+/);const code=cm?cm[0]:rawTitle;const act=sel&&!/^[A-Z0-9]+(?:-[A-Z0-9]+)+$/i.test(sel)?sel:'';const myUrl='https://henry464646.github.io/video_classifier/';const finalUrl=myUrl+'?code='+encodeURIComponent(code)+'&cover='+encodeURIComponent(cover)+'&actress='+encodeURIComponent(act)+'&url='+encodeURIComponent(location.href);const a=document.createElement('a');a.href=finalUrl;a.target='_blank';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){if(!document.hidden){location.href=finalUrl;}},800);}catch(e){}})();
